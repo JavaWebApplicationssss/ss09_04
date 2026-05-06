@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dark Mode Demo</title>
+
+    <style>
+        body.light {
+            background: white;
+            color: black;
+        }
+
+        body.dark {
+            background: black;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body th:class="${theme}">
+<div class="container">
+
+    <h1>🌙 Dark Mode Demo</h1>
+
+    <p>Current mode: <b th:text="${theme}"></b></p>
+
+    <form method="post" action="/change-theme">
+        <button type="submit" name="theme" value="light">Light Mode</button>
+        <button type="submit" name="theme" value="dark">Dark Mode</button>
+    </form>
+
+</div>
+</body>
+</html>

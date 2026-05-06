@@ -1,0 +1,59 @@
+Phần 1: Phân tích & Đề xuất giải pháp
+1. Giải pháp 1: Hidden Input Fields (Phía Client)
+🔹 Cơ chế:
+
+Dữ liệu từ các bước trước được lưu trong các thẻ:
+
+<input type="hidden">
+
+trong form HTML của bước hiện tại.
+Khi form được submit, toàn bộ dữ liệu (cả mới và ẩn) sẽ được gửi lại server.
+
+ Ưu điểm:
+Server không cần lưu trạng thái giữa các request (stateless)
+Dễ hiểu với các form đơn giản
+ Nhược điểm:
+ Rủi ro bảo mật:
+Dữ liệu hiển thị ở trình duyệt → người dùng có thể dùng F12 để xem/sửa
+ Nguy hiểm nếu chứa thông tin nhạy cảm
+ Tăng lưu lượng mạng:
+Mỗi lần submit phải gửi toàn bộ dữ liệu tích lũy
+ Khó bảo trì:
+Nhiều hidden field → dễ lỗi và khó quản lý
+2. Giải pháp 2: @SessionAttributes (Phía Server)
+🔹 Cơ chế:
+
+Annotation @SessionAttributes trong Spring giúp lưu dữ liệu của model vào HTTP Session.
+
+ Dữ liệu được giữ ở server trong suốt quá trình nhiều bước.
+
+ Ưu điểm:
+ Bảo mật cao hơn:
+Dữ liệu không nằm ở client → không bị sửa bằng F12
+ Giảm traffic:
+Chỉ gửi dữ liệu của bước hiện tại
+️ Tích hợp tốt với Spring:
+Giảm code xử lý thủ công
+ Nhược điểm:
+ Tốn RAM server:
+Nếu user bỏ giữa chừng → dữ liệu vẫn nằm trong session
+⚠️ Cần phải dọn dẹp thủ công bằng:
+SessionStatus.setComplete();
+ Phần 2: So sánh & Lựa chọn
+Tiêu chí	Hidden Input	@SessionAttributes
+ Bảo mật	Thấp (lộ client)	Cao (server giữ)
+ Độ phức tạp	Trung bình	Thấp
+ Nguy cơ tràn RAM	Thấp	Cao nếu không dọn
+ Kết luận:
+
+ Chọn: @SessionAttributes
+
+Vì:
+
+An toàn hơn
+Dễ code hơn
+Phù hợp form nhiều bước
+
+⚠️ Nhưng bắt buộc phải:
+
+Gọi SessionStatus.setComplete() để tránh tràn RAM

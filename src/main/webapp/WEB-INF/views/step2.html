@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Registration - Step 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        h2 { text-align: center; color: #333; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], textarea {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            float: right;
+            margin-left: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .step-indicator { text-align: center; margin-bottom: 20px; }
+        .step-indicator span {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: #555;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+        .step-indicator span.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .back-button {
+            background-color: #f44336;
+            float: left;
+        }
+        .back-button:hover {
+            background-color: #da190b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="step-indicator">
+            <span>1</span>
+            <span class="active">2</span>
+            <span>3</span>
+        </div>
+        <h2>Seller Registration - Step 2: Shop Information</h2>
+        <form th:action="@{/register-seller/step2}" th:object="${sellerRegistrationForm}" method="post">
+            <label for="shopName">Shop Name:</label>
+            <input type="text" id="shopName" th:field="*{shopName}" required>
+
+            <label for="shopAddress">Shop Address:</label>
+            <input type="text" id="shopAddress" th:field="*{shopAddress}" required>
+
+            <label for="shopDescription">Shop Description:</label>
+            <textarea id="shopDescription" th:field="*{shopDescription}" rows="5"></textarea>
+
+            <a th:href="@{/register-seller/step1}" class="back-button"><button type="button" class="back-button">Back</button></a>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+</html>
